@@ -1,0 +1,2 @@
+# Built files must have the same bytes on every system
+* text=auto eol=lf
