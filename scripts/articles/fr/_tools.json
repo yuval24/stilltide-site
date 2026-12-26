@@ -1,0 +1,51 @@
+{
+  "card": {
+    "title": "Comment Stilltide t’aide",
+    "text": "Stilltide est une app iPhone gratuite, en anglais. Elle teste ton attention en quatre minutes, prépare un plan de huit semaines qui baisse un peu ton temps de vidéos courtes chaque semaine et entraîne ta concentration par petites séances. Elle ne peut pas encore bloquer d’apps : c’est prévu dans une mise à jour."
+  },
+  "calculator": {
+    "aria": "Calculateur de temps d’écran",
+    "daily": "Temps d’écran par jour",
+    "age": "Ton âge",
+    "cut": "Si tu enlèves chaque jour",
+    "year": "Ça fait",
+    "days": "jours entiers par an",
+    "week": "Chaque semaine",
+    "awake": "Part de ta journée éveillée",
+    "awake_note": "Sur la base de 16 heures éveillées",
+    "life": "D’ici tes 80 ans",
+    "life_note": "Si rien ne change",
+    "back": "Tu regagnerais, chaque année",
+    "private": "Tout se passe dans ton navigateur. Tes chiffres ne sont ni envoyés ni enregistrés.",
+    "noscript": "Le calculateur a besoin de JavaScript. Active-le dans ton navigateur, puis recharge la page.",
+    "strings": {
+      "h": "{h} h",
+      "m": "{m} min",
+      "hm": "{h} h {m} min",
+      "percent": "{n} %",
+      "years": "{n} ans",
+      "hours": "{n} heures"
+    }
+  },
+  "timer": {
+    "aria": "Minuteur de concentration",
+    "pick": "Minutes",
+    "start": "Démarrer",
+    "reset": "Remettre à zéro",
+    "sound": "Jouer un son doux à la fin",
+    "noscript": "Le minuteur a besoin de JavaScript. Active-le dans ton navigateur, puis recharge la page.",
+    "strings": {
+      "start": "Démarrer",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "again": "Recommencer",
+      "ready": "Choisis une seule chose à faire, puis démarre.",
+      "none": "Aucun décrochage pour l’instant.",
+      "one": "Tu as quitté cette page une fois.",
+      "many": "Tu as quitté cette page {n} fois.",
+      "done_clean": "Terminé, sans décrocher une seule fois. La prochaine fois, essaie un peu plus long.",
+      "done_one": "Terminé. Tu as décroché une fois. Garde cette durée jusqu’à la tenir sans décrocher.",
+      "done_many": "Terminé. Tu as décroché {n} fois. Garde cette durée, ou raccourcis un peu."
+    }
+  }
+}

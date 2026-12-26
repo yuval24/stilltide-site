@@ -1,0 +1,41 @@
+{
+  "card": {
+    "title": "Cómo ayuda Stilltide",
+    "text": "Stilltide es una app gratis para iPhone. Mide tu atención en cuatro minutos, prepara un plan de ocho semanas que baja un poco tu tiempo de vídeos cortos cada semana y entrena tu concentración con sesiones breves. Todavía no puede bloquear apps; eso llegará en una actualización. La app está solo en inglés."
+  },
+  "calculator": {
+    "aria": "Calculadora de tiempo de pantalla",
+    "daily": "Tiempo de pantalla al día",
+    "age": "Tu edad",
+    "cut": "Si recortas esto cada día",
+    "year": "Eso son",
+    "days": "días completos al año",
+    "week": "Cada semana",
+    "awake": "Parte de tu día despierto",
+    "awake_note": "Contando 16 horas despierto",
+    "life": "Desde ahora hasta los 80",
+    "life_note": "Si nada cambia",
+    "back": "Recuperarías, cada año",
+    "private": "Funciona en tu navegador. Tus números no se envían ni se guardan.",
+    "noscript": "La calculadora necesita JavaScript. Actívalo en tu navegador y vuelve a cargar la página.",
+    "strings": {"h": "{h} h", "m": "{m} min", "hm": "{h} h {m} min", "percent": "{n} %", "years": "{n} años", "hours": "{n} horas"}
+  },
+  "timer": {
+    "aria": "Temporizador de concentración",
+    "pick": "Minutos",
+    "start": "Empezar",
+    "reset": "Reiniciar",
+    "sound": "Sonido suave al terminar",
+    "noscript": "El temporizador necesita JavaScript. Actívalo en tu navegador y vuelve a cargar la página.",
+    "strings": {
+      "start": "Empezar", "pause": "Pausa", "resume": "Continuar", "again": "Otra vez",
+      "ready": "Elige una sola cosa que hacer y empieza.",
+      "none": "Ningún cambio por ahora.",
+      "one": "Has salido de esta página una vez.",
+      "many": "Has salido de esta página {n} veces.",
+      "done_clean": "Terminado, sin salir ni una vez. La próxima, prueba un poco más.",
+      "done_one": "Terminado. Saliste una vez. Repite este tiempo hasta que salga limpio.",
+      "done_many": "Terminado. Saliste {n} veces. Repite este tiempo o prueba uno algo más corto."
+    }
+  }
+}

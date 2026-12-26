@@ -4,6 +4,9 @@
     python scripts/build.py            write the HTML files and sitemap.xml
     python scripts/build.py --check    write nothing; fail if a built file is out of date
 
+Articles, the guides hub and the two small tools (screen time calculator, focus timer) come from
+scripts/articles/<language>/<id>.html; the format is described in scripts/articles.py.
+
 Standard library only. The output is committed, because GitHub Pages serves this repo as it is.
 Never edit the built .html files by hand: edit scripts/content/<language>.py and run this again.
 
@@ -31,6 +34,10 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+import articles as art  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://getstilltide.com"
 STORE = "https://apps.apple.com/app/id6852058338"
@@ -40,6 +47,39 @@ ORDER = ["en", "es", "pt", "fr", "he"]          # order in the language menu
 GUIDES = ["doomscrolling", "reels", "attention"]
 SITEMAP = ["home", "test", *GUIDES, "about", "support", "privacy", "terms"]
 TOKEN = re.compile(r"\{\{(.+?)\}\}")
+
+# The guides hub: sections in reading order. A language shows the pages it has.
+GROUPS = [["test", "screen-time-calculator", "focus-timer"],
+          ["doomscrolling", "reels", "block-reels", "turn-off-shorts", "scrolling-at-night", "reduce-screen-time", "grayscale"],
+          ["attention", "focus-studying", "short-attention-span"],
+          ["average-attention-span", "average-screen-time", "phone-addiction", "brain-rot", "dopamine-detox"]]
+HUB = {
+    "en": dict(slug="guides", title="Guides to Screen Time and Focus | Stilltide", h1="Guides and free tools",
+               description="Free guides and tools for less scrolling and better focus: block Reels and Shorts, cut screen time, and practise paying attention.",
+               sub="Less scrolling, better focus, and the facts behind the headlines.",
+               groups=["Free tools", "Scroll less", "Focus better", "Understand it"]),
+    "es": dict(slug="guias", title="Guías sobre tiempo de pantalla y atención | Stilltide", h1="Guías y herramientas gratis",
+               description="Guías y herramientas gratis para hacer menos scroll y concentrarte mejor: bloquear Reels y Shorts, reducir la pantalla y entrenar la atención.",
+               sub="Menos scroll, más concentración y datos con sus fuentes.",
+               groups=["Herramientas gratis", "Menos scroll", "Más concentración", "Para entenderlo"]),
+    "pt": dict(slug="guias", title="Guias sobre tempo de tela e foco | Stilltide", h1="Guias e ferramentas grátis",
+               description="Guias e ferramentas grátis para rolar menos o feed e ter mais foco: bloquear Reels e Shorts, reduzir o tempo de tela e treinar a atenção.",
+               sub="Menos feed, mais foco e dados com as fontes.",
+               groups=["Ferramentas grátis", "Menos feed", "Mais foco", "Para entender"]),
+    "fr": dict(slug="guides", title="Guides temps d’écran et concentration | Stilltide", h1="Guides et outils gratuits",
+               description="Des guides et des outils gratuits pour moins scroller et mieux te concentrer : bloquer les Reels et les Shorts, réduire ton temps d’écran.",
+               sub="Moins de scroll, plus de concentration, avec les sources.",
+               groups=["Outils gratuits", "Moins scroller", "Mieux se concentrer", "Comprendre"]),
+    "he": dict(slug="guides", title="מדריכים לזמן מסך ולריכוז | Stilltide", h1="מדריכים וכלים בחינם",
+               description="מדריכים וכלים בחינם לפחות גלילה וליותר ריכוז: איך חוסמים Reels ו־Shorts, איך מורידים את זמן המסך ואיך מאמנים את הקשב.",
+               sub="פחות גלילה, יותר ריכוז, ועובדות עם מקורות.",
+               groups=["כלים בחינם", "גוללים פחות", "מתרכזים יותר", "להבין מה קורה"]),
+}
+HUB_DATE = "2026-12-26"
+# Extra links under the older guides.
+NEXT = {"doomscrolling": ["scrolling-at-night", "block-reels", "screen-time-calculator"],
+        "reels": ["block-reels", "turn-off-shorts", "screen-time-calculator"],
+        "attention": ["focus-studying", "average-attention-span", "focus-timer"], "test": ["average-attention-span", "focus-timer"]}
 
 e = html.escape                                 # for plain text in text or attributes
 
@@ -58,13 +98,27 @@ class Lang:
         self.pages = module.PAGES
         self.english_only = getattr(module, "ENGLISH_ONLY", {})
         self.rtl = self.meta["dir"] == "rtl"
+        self.articles, self.tools = {}, {}
+
+    def has(self, page):
+        return page in self.pages or page in self.articles or page in ("guides", "privacy", "terms")
+
+    def label(self, page):
+        """(heading, one line) of a guide, tool or article, for lists of links."""
+        if page in self.articles:
+            return e(self.articles[page].h1), e(self.articles[page].sub)
+        p = self.pages[page]
+        return p["h1"], p.get("sub") or p["lede"]
 
     def path(self, page):
         """Root-absolute address of a page in this language."""
         if page in ("privacy", "terms"):
             return f"/{page}.html"
         base = "/" if self.code == "en" else f"/{self.code}/"
-        return base if page == "home" else f"{base}{self.pages[page]['slug']}.html"
+        if page == "home":
+            return base
+        slug = HUB[self.code]["slug"] if page == "guides" else self.articles[page].slug if page in self.articles else self.pages[page]["slug"]
+        return f"{base}{slug}.html"
 
 
 def load(folder):
@@ -153,7 +207,7 @@ class Site:
                 return self.store_button(L)
             if key.startswith("url:"):
                 page = key[4:]
-                if page in L.pages or page in ("privacy", "terms"):
+                if L.has(page):
                     return L.path(page)
             return m.group(0)
         return TOKEN.sub(sub, text)
@@ -164,19 +218,28 @@ class Site:
         return f'<p><a class="btn" href="{STORE}">{L.ui["get_store_long"]}</a></p>{after}'
 
     def page_data(self, L, page):
+        if page == "guides":
+            return {**HUB[L.code], "date": HUB_DATE}
+        if page in L.articles:
+            a = L.articles[page]
+            return {"title": f"{a.title} | Stilltide", "description": a.description, "h1": e(a.h1), "date": a.updated}
         return L.english_only[page] if page in L.english_only else L.pages[page]
+
+    def languages(self, page):
+        """The languages that have this page."""
+        return [l for l in self.langs.values() if l.has(page)]
 
     def alternates(self, page):
         """[(hreflang, url)] for a page that exists in more than one language."""
-        if len(self.langs) < 2 or page in self.en.english_only:
+        if len(self.languages(page)) < 2 or page in self.en.english_only:
             return []
-        rows = [(l.meta["hreflang"], SITE + l.path(page)) for l in self.langs.values()]
+        rows = [(l.meta["hreflang"], SITE + l.path(page)) for l in self.languages(page)]
         return rows + [("x-default", SITE + self.en.path(page))]
 
     def menu_items(self, page, current):
         items = []
         for l in self.langs.values():
-            target = "home" if page in self.en.english_only else page
+            target = "home" if page in self.en.english_only or not l.has(page) else page
             here = ' aria-current="true"' if l is current else ""
             items.append(f'<a href="{l.path(target)}" lang="{l.meta["lang"]}" hreflang="{l.meta["hreflang"]}"'
                          f'{here}>{l.meta["name"]}</a>')
@@ -191,7 +254,7 @@ class Site:
         locales = f'<meta property="og:locale" content="{L.meta["og_locale"]}">'
         if alt:
             locales += "".join(f'<meta property="og:locale:alternate" content="{l.meta["og_locale"]}">'
-                               for l in self.langs.values() if l is not L)
+                               for l in self.languages(page) if l is not L)
         ld = ""
         if graph:
             data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False,
@@ -223,7 +286,7 @@ class Site:
             links = [("#how", ui["how"]), ("#guides", ui["guides"]), ("#questions", ui["questions"]),
                      (L.path("test"), ui["test"])]
         else:
-            links = [(home, ui["home"]), (home + "#guides", ui["guides"]), (L.path("test"), ui["test"])]
+            links = [(home, ui["home"]), (L.path("guides"), ui["guides"]), (L.path("test"), ui["test"])]
         nav = "".join(f'<a class="plain" href="{u}"{self.here(L, page, u)}>{t}</a>' for u, t in links)
         lang = ""
         if len(self.langs) > 1:
@@ -247,6 +310,7 @@ class Site:
         ui = L.ui
         links = [(L.path("test"), L.pages["test"]["h1"])]
         links += [(L.path(g), L.pages[g]["h1"]) for g in GUIDES]
+        links += [(L.path("guides"), art.WORDS[L.code]["all"])]
         links += [(L.path("about"), ui["about"]), (L.path("privacy"), ui["privacy"]),
                   (L.path("terms"), ui["terms"]), (L.path("support"), ui["support"])]
         nav = "".join(f'<a href="{u}"{self.here(L, page, u)}>{t}</a>' for u, t in links)
@@ -271,9 +335,11 @@ class Site:
     ORG_REF = {"@id": f"{SITE}/#org"}
 
     def crumbs(self, L, page):
+        inside = page in GUIDES or page in L.articles
         return {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Stilltide", "item": SITE + L.path("home")},
-            {"@type": "ListItem", "position": 2, "name": html.unescape(L.pages[page]["h1"]), "item": SITE + L.path(page)}]}
+            *([{"@type": "ListItem", "position": 2, "name": HUB[L.code]["h1"], "item": SITE + L.path("guides")}] if inside else []),
+            {"@type": "ListItem", "position": 3 if inside else 2, "name": html.unescape(self.page_data(L, page)["h1"]), "item": SITE + L.path(page)}]}
 
     # ------------------------------------------------------------ pages
 
@@ -370,6 +436,7 @@ class Site:
     <ul>
 {guides}
     </ul>
+    <p class="all"><a href="{L.path("guides")}">{art.WORDS[L.code]["all"]}</a></p>
   </div>
 </section>
 
@@ -401,8 +468,100 @@ class Site:
         items = [g for g in GUIDES if g != page]
         if page != "test":
             items.append("test")
-        links = "".join(f'<li><a href="{L.path(i)}">{L.pages[i]["h1"]}</a></li>' for i in items)
-        return f'<h2>{L.ui["keep_reading"]}</h2>\n<ul>{links}</ul>'
+        items = [i for i in NEXT.get(page, []) if L.has(i)] + items
+        return self.reading_list(L, items)
+
+    def reading_list(self, L, items):
+        links = "".join(f'<li><a href="{L.path(i)}">{L.label(i)[0]}</a></li>' for i in items)
+        return (f'<h2>{L.ui["keep_reading"]}</h2>\n<ul>{links}</ul>\n'
+                f'<p><a href="{L.path("guides")}">{art.WORDS[L.code]["all"]}</a></p>')
+
+    def hub(self, L):
+        t = HUB[L.code]
+        url = SITE + L.path("guides")
+        groups = [(name, [i for i in ids if L.has(i)]) for name, ids in zip(t["groups"], GROUPS)]
+        rows = "".join(f'\n<section><h2>{e(name)}</h2><ul>' + "".join(
+            f'<li><a href="{L.path(i)}">{L.label(i)[0]}</a><p>{L.label(i)[1]}</p></li>' for i in ids) + "</ul></section>" for name, ids in groups if ids)
+        page = {"@type": "CollectionPage", "name": t["h1"], "url": url, "description": t["description"], "inLanguage": L.meta["lang"],
+                "publisher": self.ORG_REF, "mainEntity": {"@type": "ItemList", "itemListElement": [
+                    {"@type": "ListItem", "position": n, "url": SITE + L.path(i)} for n, i in enumerate((i for _, ids in groups for i in ids), 1)]}}
+        return self.head(L, "guides", t["h1"], graph=[self.ORG, page, self.crumbs(L, "guides")]) + self.header(L, "guides") + f'''<main id="main" class="legal hub">
+<h1>{e(t["h1"])}</h1>
+<p class="updated">{e(t["sub"])}</p>{rows}
+</main>''' + self.footer(L, "guides")
+
+    def calculator(self, L):
+        t = L.tools["calculator"]
+        strings = json.dumps(t["strings"], ensure_ascii=False).replace("</", "<\\/")
+        return f'''<section class="stage tool" id="calc" aria-label="{e(t["aria"])}" data-lang="{L.meta["lang"]}">
+<form autocomplete="off">
+  <div class="slide"><label for="c-hours">{e(t["daily"])}</label><output id="o-hours" for="c-hours"></output><input id="c-hours" type="range" min="15" max="720" step="15" value="240"></div>
+  <div class="slide"><label for="c-age">{e(t["age"])}</label><output id="o-age" for="c-age"></output><input id="c-age" type="range" min="10" max="79" step="1" value="25"></div>
+  <div class="slide"><label for="c-cut">{e(t["cut"])}</label><output id="o-cut" for="c-cut"></output><input id="c-cut" type="range" min="15" max="240" step="15" value="60"></div>
+</form>
+<div class="tank"><span class="water"></span><p><span class="label">{e(t["year"])}</span> <span class="big" data-out="days"></span> <span class="label">{e(t["days"])}</span></p></div>
+<dl>
+  <div><dt>{e(t["week"])}</dt><dd data-out="week"></dd></div>
+  <div><dt>{e(t["awake"])}<small>{e(t["awake_note"])}</small></dt><dd data-out="awake"></dd></div>
+  <div><dt>{e(t["life"])}<small>{e(t["life_note"])}</small></dt><dd data-out="life"></dd></div>
+  <div><dt>{e(t["back"])}</dt><dd data-out="back"></dd></div>
+</dl>
+<p class="fine">{e(t["private"])}</p>
+<noscript><p>{e(t["noscript"])}</p></noscript>
+<script type="application/json">{strings}</script>
+</section>'''
+
+    def timer(self, L):
+        t = L.tools["timer"]
+        strings = json.dumps(t["strings"], ensure_ascii=False).replace("</", "<\\/")
+        picks = "".join(f'<label><input type="radio" name="len" value="{m}"{" checked" if m == 5 else ""}><span>{m}</span></label>' for m in (2, 3, 5, 8, 10, 15, 25, 45))
+        return f'''<section class="stage tool" id="timer" aria-label="{e(t["aria"])}">
+<fieldset class="picks"><legend>{e(t["pick"])}</legend>{picks}</fieldset>
+<div class="tank"><span class="water"></span><p><span class="big" data-out="time" role="timer">5:00</span> <span class="label" data-out="note"></span></p></div>
+<div class="row"><button type="button" class="btn" data-do="start">{e(t["start"])}</button><button type="button" class="btn ghost" data-do="reset" hidden>{e(t["reset"])}</button></div>
+<label class="pick"><input type="checkbox" data-in="sound" checked> {e(t["sound"])}</label>
+<p class="say" role="status" aria-live="polite"></p>
+<noscript><p>{e(t["noscript"])}</p></noscript>
+<script type="application/json">{strings}</script>
+</section>'''
+
+    def article(self, L, page):
+        a = L.articles[page]
+        url = SITE + L.path(page)
+        w = art.WORDS[L.code]
+        body, heads = a.toc()
+        t = L.tools["card"]
+        note = f' {L.ui["app_language_note"]}' if L.ui["app_language_note"] else ""
+        card = (f'<aside class="note card"><h2>{e(t["title"])}</h2><p>{e(t["text"])}{note}</p>'
+                f'<p><a class="btn" href="{STORE}">{L.ui["get_store_long"]}</a></p></aside>')
+        body = body.replace("{{app}}", card)
+        kind = {"@type": "Article", "headline": a.h1, "description": a.description, "mainEntityOfPage": url, "image": f"{SITE}/og.jpg",
+                "datePublished": a.published, "dateModified": a.updated, "inLanguage": L.meta["lang"],
+                "author": self.ORG_REF, "publisher": self.ORG_REF}
+        scripts = []
+        tool = {"screen-time-calculator": self.calculator, "focus-timer": self.timer}.get(page)
+        if tool:
+            body = body.replace("{{tool}}", tool(L))
+            scripts = [f"{page}.js"]
+            kind = {"@type": "WebApplication", "name": a.h1, "url": url, "description": a.description, "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": True, "inLanguage": L.meta["lang"],
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": self.ORG_REF}
+        body = body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+        toc = "".join(f'<li><a href="#{i}">{x}</a></li>' for i, x in heads)
+        day = f'<time datetime="{a.updated}">{art.date_text(L.code, a.updated)}</time>'
+        missing = [i for i in a.related if not L.has(i)]
+        if missing:
+            raise ContentError(f"{L.code}/{page}: related pages missing: {missing}")
+        contents = f'<details class="toc"><summary>{e(w["toc"])}</summary><ul>{toc}</ul></details>\n'
+        return self.head(L, page, a.h1, "website" if tool else "article", [self.ORG, kind, self.crumbs(L, page)]) + self.header(L, page) + f'''<main id="main" class="legal">
+<article>
+<h1>{e(a.h1)}</h1>
+<p class="updated">{e(a.sub)}<br>{e(w["by"])} <a href="{L.path("about")}">Shakamize LTD</a>. {e(w["updated"])}{"" if L.code == "he" else " "}{day}.</p>
+{"" if tool else contents}{body}
+
+{self.reading_list(L, a.related)}
+</article>
+</main>''' + self.footer(L, page, scripts)
 
     def guide(self, L, page):
         p = L.pages[page]
@@ -542,9 +701,9 @@ class Site:
 
     def sitemap(self):
         rows = []
-        for page in SITEMAP:
+        for page in [*SITEMAP[:5], "guides", *self.en.articles, *SITEMAP[5:]]:
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in self.alternates(page))
-            for L in ([self.en] if page in self.en.english_only else self.langs.values()):
+            for L in ([self.en] if page in self.en.english_only else self.languages(page)):
                 p = self.page_data(L, page)
                 rows.append(f'  <url><loc>{SITE}{L.path(page)}</loc><lastmod>{p["date"]}</lastmod>{alt}</url>')
         ns = ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' if len(self.langs) > 1 else ""
@@ -554,9 +713,9 @@ class Site:
     def build(self):
         out = {}
         for L in self.langs.values():
-            for page in L.pages:
-                make = {"home": lambda: self.home(L), "test": lambda: self.test(L)}.get(page)
-                text = make() if make else self.guide(L, page) if page in GUIDES else self.simple(L, page)
+            for page in [*L.pages, "guides", *L.articles]:
+                make = {"guides": lambda: self.hub(L), "home": lambda: self.home(L), "test": lambda: self.test(L)}.get(page)
+                text = make() if make else self.article(L, page) if page in L.articles else self.guide(L, page) if page in GUIDES else self.simple(L, page)
                 name = L.path(page).lstrip("/")
                 if not name or name.endswith("/"):
                     name += "index.html"
@@ -588,6 +747,13 @@ def main():
         for page, p in L.pages.items():
             if "slug" in p and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"]):
                 problems.append(f"{code}.PAGES.{page}.slug: use a-z, 0-9 and single hyphens only")
+    if problems:
+        raise ContentError("\n".join(problems))
+
+    found, tools = art.load(list(langs))
+    for code, L in langs.items():
+        L.articles, L.tools = found[code], tools[code]
+        compare(tools["en"], L.tools, f"{code}/_tools.json", problems)
     if problems:
         raise ContentError("\n".join(problems))
 

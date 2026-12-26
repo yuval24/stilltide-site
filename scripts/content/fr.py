@@ -292,13 +292,15 @@ PAGES["reels"] = {
     "h1": "Comment arrêter de regarder des Reels et des Shorts sur iPhone",
     "sub": "Les réglages utiles, ce qu’ils ne peuvent pas faire et une méthode pour réduire semaine après semaine.",
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "25 décembre 2026",
+    "date": "2026-12-26",
+    "date_text": "26 décembre 2026",
     "body": """
 <p>S’il est si difficile d’arrêter les vidéos courtes, c’est que chacune se termine avant que tu aies décidé de la regarder, et que la suivante a déjà commencé. Voici ce que ton iPhone peut y faire, ce qu’il ne peut pas faire, et comment réduire sans tout arrêter d’un coup.</p>
 
 <h2>Peut-on bloquer seulement les Reels ou les Shorts ?</h2>
-<p>Pas avec les outils d’Apple. Temps d’écran agit sur des apps entières : il peut limiter Instagram ou YouTube, mais pas les Reels ou les Shorts à l’intérieur. Il reste trois options pratiques :</p>
+<p>Pas avec les outils d’Apple. Temps d’écran agit sur des apps entières : il peut limiter Instagram ou YouTube, mais pas les Reels ou les Shorts à l’intérieur.</p>
+<p>YouTube a maintenant son propre réglage. Dans l’app, touche <strong>Vous</strong>, <strong>Paramètres</strong>, <strong>Gestion du temps</strong>, puis <strong>Limite du flux Shorts</strong>, et <a href="https://support.google.com/youtube/answer/16671528?hl=fr">choisis zéro</a>. Tu peux encore ignorer le message, et un Short isolé peut toujours apparaître. Voici <a href="{{url:turn-off-shorts}}">comment désactiver les Shorts de YouTube</a> en détail. Instagram n’a pas de réglage équivalent, mais tu peux <a href="{{url:block-reels}}">masquer la plupart des Reels</a>.</p>
+<p>Pour tout le reste, il y a trois options pratiques :</p>
 <ul>
 <li><strong>Limiter toute l’app.</strong> C’est le plus simple, et ça marche bien si tu y regardes surtout des vidéos courtes.</li>
 <li><strong>Supprimer l’app et utiliser le site web.</strong> Tu gardes les messages et la recherche, et la lenteur du site enlève une bonne partie de l’attrait.</li>
@@ -306,6 +308,13 @@ PAGES["reels"] = {
 </ul>
 
 <h2>Comment fixer une limite quotidienne sur iPhone</h2>
+<h3>Sur iOS 27</h3>
+<ol>
+<li>Ouvre <strong>Réglages</strong>, touche <strong>Temps d’écran</strong>, puis <strong>Temps accordés</strong>.</li>
+<li>Touche une catégorie, par exemple celle des réseaux sociaux, et <a href="https://support.apple.com/fr-fr/guide/iphone/iphb0c7313c9/27/ios/27">règle la durée pour chaque jour</a>. La limite vaut pour toutes les apps de la catégorie.</li>
+<li>Reviens dans Temps d’écran, ouvre <strong>Code et gestion</strong> et protège tes réglages avec un code. Certaines personnes demandent à un proche de le choisir.</li>
+</ol>
+<h3>Sur iOS 26 et versions antérieures</h3>
 <ol>
 <li>Ouvre <strong>Réglages</strong> et touche <strong>Temps d’écran</strong>. Active <strong>Activité dans les apps et sur les sites web</strong> si ce n’est pas déjà fait.</li>
 <li>Touche <strong>Limites d’app</strong>, puis <strong>Ajouter une limite</strong>.</li>
@@ -313,7 +322,6 @@ PAGES["reels"] = {
 <li>Règle la durée et touche <strong>Ajouter</strong>.</li>
 <li>Reviens en arrière et définis un <strong>code de Temps d’écran</strong>. Sans code, il suffit d’un geste pour ignorer la limite. Certaines personnes demandent à un proche de le choisir.</li>
 </ol>
-<p>Les noms des menus peuvent changer d’une version d’iOS à l’autre. Sur iOS&nbsp;27, cherche <strong>Temps accordés</strong> dans Temps d’écran : ce réglage fixe des limites par catégorie d’apps.</p>
 
 <h2>Baisse la limite d’un cran par semaine</h2>
 <p>Pars de ce que tu regardes vraiment aujourd’hui, pas de ce que tu aimerais regarder. Cet exemple commence à 75 minutes par jour. Les plans de Stilltide baissent de la même façon, à partir d’un budget de départ de 30, 45, 60 ou 90 minutes :</p>
@@ -341,14 +349,14 @@ PAGES["attention"] = {
     "h1": "Comment améliorer sa concentration",
     "sub": "Ce que la recherche montre, ce qu’elle ne montre pas, et un plan d’entraînement simple.",
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "25 décembre 2026",
+    "date": "2026-12-26",
+    "date_text": "26 décembre 2026",
     "body": """
 <p>Si une page de livre te paraît plus longue qu’avant, ça n’arrive pas qu’à toi. La bonne nouvelle, c’est que la durée pendant laquelle tu restes sur une seule chose est en partie une habitude, et qu’une habitude se travaille.</p>
 
 <h2>Les vidéos courtes nuisent-elles à l’attention ?</h2>
-<p>Il existe un lien, mais la cause n’est pas établie. Une <a href="https://www.psypost.org/large-meta-analysis-links-tiktok-and-instagram-reels-to-poorer-cognitive-and-mental-health/">synthèse de 2025 portant sur 71 études</a> et plus de 98 000 personnes (article en anglais) a constaté qu’un usage plus intensif des vidéos courtes allait de pair avec une attention et un contrôle des impulsions plus faibles. Ce type d’études ne permet pas de savoir ce qui vient en premier. Les vidéos courtes usent peut-être l’attention, ou bien les personnes qui ont déjà du mal à se concentrer en regardent davantage.</p>
-<p>Dans les deux cas, l’expérience ne coûte pas grand-chose. Regardes-en moins pendant quelques semaines, entraîne ta concentration et vois ce qui change pour toi.</p>
+<p>Il existe un lien, mais la cause n’est pas établie. Une <a href="https://pubmed.ncbi.nlm.nih.gov/41231585/">synthèse de 2025 portant sur 71 études (en anglais)</a> et plus de 98 000 personnes a examiné les vidéos courtes, les capacités cognitives et la santé mentale. Dans les études qui l’ont mesuré, un usage plus intensif allait de pair avec une attention et un contrôle des impulsions plus faibles. Ce type d’études ne permet pas de savoir ce qui vient en premier. Les vidéos courtes usent peut-être l’attention, ou bien les personnes qui ont déjà du mal à se concentrer en regardent davantage.</p>
+<p>Dans les deux cas, l’expérience ne coûte pas grand-chose. Dans un <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/">essai de 2025 (en anglais)</a>, des personnes ayant accepté de bloquer l’internet mobile de leur téléphone pendant deux semaines ont légèrement amélioré leur attention soutenue, même si la plupart n’ont pas gardé le blocage tout du long. Regardes-en moins pendant quelques semaines, entraîne ta concentration et vois ce qui change pour toi.</p>
 
 <h2>1. Mesure ton point de départ</h2>
 <p>Choisis quelque chose que tu peux répéter. Lis un livre et note combien de minutes passent avant que tu prennes ton téléphone. Fais-le trois fois et calcule la moyenne. C’est ton point de départ.</p>

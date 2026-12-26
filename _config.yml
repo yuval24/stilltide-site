@@ -1,0 +1,4 @@
+# GitHub Pages: keep the page sources and the readme out of the published site.
+exclude:
+  - scripts
+  - README.md

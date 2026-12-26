@@ -293,13 +293,15 @@ PAGES["reels"] = {
     "h1": "Cómo dejar de ver Reels y Shorts en el iPhone",
     "sub": "Los ajustes que ayudan, lo que no pueden hacer y una forma de reducir semana a semana.",
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "25 de diciembre de 2026",
+    "date": "2026-12-26",
+    "date_text": "26 de diciembre de 2026",
     "body": """
 <p>Cuesta dejar los vídeos cortos porque cada uno termina antes de que decidas si quieres verlo, y el siguiente ya empezó. Aquí tienes lo que tu iPhone puede hacer al respecto, lo que no y cómo reducir sin dejarlo de golpe.</p>
 
 <h2>¿Se pueden bloquear solo los Reels o los Shorts?</h2>
-<p>Con las herramientas de Apple, no. La función Tiempo de uso (Tiempo en pantalla en Latinoamérica) actúa sobre apps enteras: puede limitar Instagram o YouTube, pero no los Reels o los Shorts que hay dentro. Quedan tres opciones prácticas:</p>
+<p>Con las herramientas de Apple, no. La función Tiempo de uso (Tiempo en pantalla en Latinoamérica) actúa sobre apps enteras: puede limitar Instagram o YouTube, pero no los Reels o los Shorts que hay dentro.</p>
+<p>YouTube ya tiene su propio ajuste. En la app, toca <strong>Tú</strong>, <strong>Configuración</strong>, <strong>Gestión del tiempo</strong> y <strong>Límite del feed de Shorts</strong>, y <a href="https://support.google.com/youtube/answer/16671528?hl=es">elige cero</a>. En Latinoamérica, los dos últimos se llaman <strong>Administración del tiempo</strong> y <strong>Limitar feed de Shorts</strong>. Aun así, puedes ignorar el aviso, y puede que sigas viendo algún Short suelto. Aquí explicamos <a href="{{url:turn-off-shorts}}">cómo quitar los Shorts de YouTube</a> paso a paso. Instagram no tiene un ajuste así, pero puedes <a href="{{url:block-reels}}">ocultar la mayoría de los Reels</a>.</p>
+<p>Para todo lo demás, hay tres opciones prácticas:</p>
 <ul>
 <li><strong>Limitar la app entera.</strong> Es lo más sencillo, y funciona bien si los vídeos cortos son casi todo lo que haces en ella.</li>
 <li><strong>Borrar la app y usar la versión web.</strong> Conservas los mensajes y la búsqueda, y al ir todo más lento pierde buena parte de su atractivo.</li>
@@ -307,6 +309,13 @@ PAGES["reels"] = {
 </ul>
 
 <h2>Cómo poner un límite diario en el iPhone</h2>
+<h3>En iOS 27</h3>
+<ol>
+<li>Abre <strong>Ajustes</strong>, toca <strong>Tiempo de uso</strong> y luego <strong>Límites de tiempo</strong>.</li>
+<li>Toca una categoría, por ejemplo la de redes sociales, y <a href="https://support.apple.com/es-es/guide/iphone/iphb0c7313c9/27/ios/27">elige el tiempo para cada día</a>. El límite vale para todas las apps de esa categoría.</li>
+<li>Vuelve a Tiempo de uso, abre <strong>Código y gestión</strong> y protege los ajustes con un código. Hay quien le pide a su pareja o a un amigo que lo elija.</li>
+</ol>
+<h3>En iOS 26 y anteriores</h3>
 <ol>
 <li>Abre <strong>Ajustes</strong> y toca <strong>Tiempo de uso</strong>. Si la actividad de apps y sitios web está desactivada, actívala.</li>
 <li>Toca <strong>Límites de uso de apps</strong> y luego <strong>Añadir límite</strong>.</li>
@@ -314,7 +323,7 @@ PAGES["reels"] = {
 <li>Elige el tiempo y confirma.</li>
 <li>Vuelve atrás y crea un <strong>código de Tiempo de uso</strong>. Sin él, puedes saltarte el límite con un toque. Hay quien le pide a su pareja o a un amigo que lo elija.</li>
 </ol>
-<p>Si tu iPhone está en español de Latinoamérica, los nombres son <strong>Configuración</strong>, <strong>Tiempo en pantalla</strong>, <strong>Límites para apps</strong> y <strong>Agregar límite</strong>. Los menús también cambian un poco entre versiones de iOS: en iOS&nbsp;27, busca <strong>Límites de tiempo</strong> dentro de Tiempo de uso, donde los límites se ponen por categoría de apps.</p>
+<p>Si tu iPhone está en español de Latinoamérica, los nombres son <strong>Configuración</strong>, <strong>Tiempo en pantalla</strong>, <strong>Límites para apps</strong> y <strong>Agregar límite</strong>.</p>
 
 <h2>Baja el límite un escalón cada semana</h2>
 <p>Parte de lo que ves ahora de verdad, no de lo que te gustaría ver. Este ejemplo empieza en 75 minutos al día. Los planes de Stilltide bajan de la misma forma, desde un límite inicial de 30, 45, 60 o 90 minutos:</p>
@@ -342,14 +351,14 @@ PAGES["attention"] = {
     "h1": "Cómo mejorar la atención y la concentración",
     "sub": "Lo que la investigación muestra, lo que no, y un plan de entrenamiento sencillo.",
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "25 de diciembre de 2026",
+    "date": "2026-12-26",
+    "date_text": "26 de diciembre de 2026",
     "body": """
 <p>Si una página de un libro se te hace más larga que antes, no eres la única persona a la que le pasa. Lo bueno es que el tiempo que aguantas con una sola cosa es, en parte, un hábito, y los hábitos se practican.</p>
 
 <h2>¿Los vídeos cortos perjudican la atención?</h2>
-<p>Hay una relación, pero la causa no está clara. Una <a href="https://www.psypost.org/large-meta-analysis-links-tiktok-and-instagram-reels-to-poorer-cognitive-and-mental-health/">revisión de 2025 que reunió 71 estudios (artículo en inglés)</a> y a más de 98 mil personas encontró que un mayor consumo de vídeos cortos iba acompañado de peor atención y menos control de los impulsos. Este tipo de estudios no permite saber qué fue primero. Puede que los vídeos cortos desgasten la atención, o que quienes ya tienen dificultades para concentrarse vean más.</p>
-<p>En cualquier caso, probar cuesta poco. Ve menos vídeos durante unas semanas, practica la concentración y observa qué cambia en tu caso.</p>
+<p>Hay una relación, pero la causa no está clara. Una <a href="https://pubmed.ncbi.nlm.nih.gov/41231585/">revisión de 2025 de 71 estudios (en inglés)</a> y más de 98 mil personas analizó los vídeos cortos, las capacidades cognitivas y la salud mental. En los estudios que lo midieron, un mayor consumo iba acompañado de peor atención y menos control de los impulsos. Este tipo de estudios no permite saber qué fue primero. Puede que los vídeos cortos desgasten la atención, o que quienes ya tienen dificultades para concentrarse vean más.</p>
+<p>En cualquier caso, probar cuesta poco. En un <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/">ensayo de 2025 (en inglés)</a>, quienes aceptaron bloquear el internet móvil del teléfono durante dos semanas mejoraron un poco su atención sostenida, aunque la mayoría no mantuvo el bloqueo todo el tiempo. Ve menos vídeos durante unas semanas, practica la concentración y observa qué cambia en tu caso.</p>
 
 <h2>1. Mide desde dónde partes</h2>
 <p>Elige algo que puedas repetir. Ponte a leer un libro y anota cuántos minutos pasan hasta que buscas el teléfono. Hazlo tres veces y saca la media. Ese es tu punto de partida.</p>

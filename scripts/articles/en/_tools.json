@@ -1,0 +1,41 @@
+{
+  "card": {
+    "title": "How Stilltide helps",
+    "text": "Stilltide is a free iPhone app. It tests your attention in four minutes, builds an eight-week plan that lowers your short-video time a little each week, and trains your focus with short timed reps. It can't block apps yet; that's planned for an update."
+  },
+  "calculator": {
+    "aria": "Screen time calculator",
+    "daily": "Screen time a day",
+    "age": "Your age",
+    "cut": "If you cut this much a day",
+    "year": "That's",
+    "days": "full days a year",
+    "week": "Every week",
+    "awake": "Share of your waking day",
+    "awake_note": "Based on 16 hours awake",
+    "life": "From now until age 80",
+    "life_note": "If nothing changes",
+    "back": "You'd get back, every year",
+    "private": "This runs in your browser. Your numbers aren't sent or saved.",
+    "noscript": "The calculator needs JavaScript. Turn it on in your browser and reload the page.",
+    "strings": {"h": "{h} h", "m": "{m} min", "hm": "{h} h {m} min", "percent": "{n}%", "years": "{n} years", "hours": "{n} hours"}
+  },
+  "timer": {
+    "aria": "Focus timer",
+    "pick": "Minutes",
+    "start": "Start",
+    "reset": "Reset",
+    "sound": "Play a soft sound at the end",
+    "noscript": "The timer needs JavaScript. Turn it on in your browser and reload the page.",
+    "strings": {
+      "start": "Start", "pause": "Pause", "resume": "Continue", "again": "Go again",
+      "ready": "Pick one thing to do, then start.",
+      "none": "No switches so far.",
+      "one": "You left this page once.",
+      "many": "You left this page {n} times.",
+      "done_clean": "Done, without leaving once. Next time, try a little longer.",
+      "done_one": "Done. You left once. Repeat this length until it's clean.",
+      "done_many": "Done. You left {n} times. Repeat this length, or go a little shorter."
+    }
+  }
+}

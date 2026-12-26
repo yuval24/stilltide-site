@@ -1,0 +1,41 @@
+{
+  "card": {
+    "title": "Como o Stilltide ajuda",
+    "text": "O Stilltide é um app grátis para iPhone. Ele testa sua atenção em quatro minutos, monta um plano de oito semanas que diminui aos poucos seu tempo de vídeos curtos e treina seu foco com sessões curtas cronometradas. Ele ainda não bloqueia apps; isso está previsto para uma atualização. O app está disponível só em inglês."
+  },
+  "calculator": {
+    "aria": "Calculadora de tempo de tela",
+    "daily": "Tempo de tela por dia",
+    "age": "Sua idade",
+    "cut": "Se você cortar isto por dia",
+    "year": "São",
+    "days": "dias inteiros por ano",
+    "week": "Por semana",
+    "awake": "Parte do seu tempo acordado",
+    "awake_note": "Considerando 16 horas acordado",
+    "life": "De hoje até os 80 anos",
+    "life_note": "Se nada mudar",
+    "back": "Você recupera, por ano",
+    "private": "A conta é feita no seu navegador. Seus números não são enviados nem salvos.",
+    "noscript": "A calculadora precisa de JavaScript. Ative-o no navegador e recarregue a página.",
+    "strings": {"h": "{h} h", "m": "{m} min", "hm": "{h} h {m} min", "percent": "{n}%", "years": "{n} anos", "hours": "{n} horas"}
+  },
+  "timer": {
+    "aria": "Timer de foco",
+    "pick": "Minutos",
+    "start": "Começar",
+    "reset": "Zerar",
+    "sound": "Tocar um som suave no fim",
+    "noscript": "O timer precisa de JavaScript. Ative-o no navegador e recarregue a página.",
+    "strings": {
+      "start": "Começar", "pause": "Pausar", "resume": "Continuar", "again": "Fazer outra vez",
+      "ready": "Escolha uma coisa para fazer e comece.",
+      "none": "Nenhuma interrupção até agora.",
+      "one": "Você saiu desta página uma vez.",
+      "many": "Você saiu desta página {n} vezes.",
+      "done_clean": "Pronto, sem sair nenhuma vez. Na próxima, tente um pouco mais.",
+      "done_one": "Pronto. Você saiu uma vez. Repita este tempo até ficar sem interrupções.",
+      "done_many": "Pronto. Você saiu {n} vezes. Repita este tempo ou tente um pouco menos."
+    }
+  }
+}

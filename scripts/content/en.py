@@ -293,13 +293,15 @@ PAGES["reels"] = {
     "h1": 'How to stop watching Reels and Shorts on iPhone',
     "sub": 'The settings that help, what they can’t do, and a week-by-week way to cut down.',
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "December 25, 2026",
+    "date": "2026-12-26",
+    "date_text": "December 26, 2026",
     "body": """
 <p>Short videos are hard to stop because each one is over before you've decided whether to watch it, and the next has already started. Here's what your iPhone can do about it, what it can't, and how to cut down without going cold turkey.</p>
 
 <h2>Can you block only Reels or Shorts?</h2>
-<p>Not with Apple's own tools. Screen Time works on whole apps, so it can limit Instagram or YouTube but not the Reels or Shorts inside them. That leaves three practical options:</p>
+<p>Not with Apple's own tools. Screen Time works on whole apps, so it can limit Instagram or YouTube but not the Reels or Shorts inside them.</p>
+<p>YouTube now has its own setting. In the app, tap <strong>You</strong>, <strong>Settings</strong>, <strong>Time management</strong>, then <strong>Shorts feed limit</strong>, and <a href="https://support.google.com/youtube/answer/16671528?hl=en">choose zero</a>. You can still dismiss it, and single Shorts may still appear. Here is <a href="{{url:turn-off-shorts}}">how to turn off YouTube Shorts</a> in full. Instagram has no such switch, but you can <a href="{{url:block-reels}}">hide most Reels</a>.</p>
+<p>For everything else, there are three practical options:</p>
 <ul>
 <li><strong>Limit the whole app.</strong> Simplest, and it works well if short video is most of what you do there.</li>
 <li><strong>Delete the app and use the website.</strong> You keep messages and search, and the slower experience takes away a lot of the pull.</li>
@@ -307,6 +309,13 @@ PAGES["reels"] = {
 </ul>
 
 <h2>How to set a daily limit on iPhone</h2>
+<h3>On iOS 27</h3>
+<ol>
+<li>Open <strong>Settings</strong>, tap <strong>Screen Time</strong>, then <strong>Time Allowances</strong>.</li>
+<li>Tap a category, such as Social Media, and <a href="https://support.apple.com/guide/iphone/iphb0c7313c9/27/ios/27">set the time for each day</a>. The limit covers every app in that category.</li>
+<li>Go back to Screen Time, open <strong>Passcode &amp; Management</strong> and lock your settings with a passcode. Some people ask a partner or friend to choose it.</li>
+</ol>
+<h3>On iOS 26 and earlier</h3>
 <ol>
 <li>Open <strong>Settings</strong> and tap <strong>Screen Time</strong>. Turn on App &amp; Website Activity if it's off.</li>
 <li>Tap <strong>App Limits</strong>, then <strong>Add Limit</strong>.</li>
@@ -314,7 +323,6 @@ PAGES["reels"] = {
 <li>Set the time and tap <strong>Add</strong>.</li>
 <li>Go back and set a <strong>Screen Time passcode</strong>. Without one, you can tap past the limit. Some people ask a partner or friend to choose it.</li>
 </ol>
-<p>Menu names can change between iOS versions. On iOS&nbsp;27, look for <strong>Time Allowances</strong> under Screen Time, which sets limits by app category.</p>
 
 <h2>Lower the limit a step each week</h2>
 <p>Start from what you really watch now, not from what you'd like to watch. This example starts at 75 minutes a day. Stilltide steps its plans down in the same way, from a starting budget of 30, 45, 60 or 90 minutes:</p>
@@ -342,14 +350,14 @@ PAGES["attention"] = {
     "h1": 'How to increase your attention span',
     "sub": 'What the research does and doesn’t show, and a simple training plan.',
     "published": "2026-12-25",
-    "date": "2026-12-25",
-    "date_text": "December 25, 2026",
+    "date": "2026-12-26",
+    "date_text": "December 26, 2026",
     "body": """
 <p>If a page of a book feels longer than it used to, you're not alone. The useful part is that how long you stay with one thing is partly a habit, and you can practise it.</p>
 
 <h2>Does short video hurt your attention?</h2>
-<p>There is a link, but the cause isn't settled. A <a href="https://www.psypost.org/large-meta-analysis-links-tiktok-and-instagram-reels-to-poorer-cognitive-and-mental-health/">2025 review that brought together 71 studies</a> and more than 98,000 people found that heavier short-video use went along with poorer attention and impulse control. Studies like these can't show which came first. Short video may wear attention down, or people who already struggle to focus may watch more of it.</p>
-<p>Either way, the experiment is cheap. Watch less for a few weeks, practise focusing, and see what changes for you.</p>
+<p>There is a link, but the cause isn't settled. A <a href="https://pubmed.ncbi.nlm.nih.gov/41231585/">2025 review of 71 studies</a> and more than 98,000 people looked at short video, thinking skills and mental health. In the studies that measured it, heavier use went along with poorer attention and impulse control. Studies like these can't show which came first. Short video may wear attention down, or people who already struggle to focus may watch more of it.</p>
+<p>Either way, the experiment is cheap. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/">2025 trial</a>, people who agreed to block mobile internet on their phones for two weeks got slightly better at sustained attention, though most didn't keep the block on the whole time. Watch less for a few weeks, practise focusing, and see what changes for you.</p>
 
 <h2>1. Measure where you are</h2>
 <p>Pick something you can repeat. Read a book and note how many minutes pass before you reach for your phone. Do it three times and take the average. That's your starting point.</p>
